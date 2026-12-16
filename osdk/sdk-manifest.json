@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-leapshow-v1",
+  "ontologyApiName": "comJunkawasakiLeapshow",
+  "ontologySha256": "42c2caba68a024b5536a73a327e14d20af59f9bd194eb44a269ede4a7553fffc",
+  "ontologyMetadataSha256": "187a2c5a75175a9e663476a46151b7f4f98660222b8ae40e0d1704f1b74a0630",
+  "sdkTreeSha256": "2f26a770936eefc25988a70d6d9d88d9df58a4a2a98193d92e8268cbff89fc92",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "451d223a65393615f424ddbbbb677c996bb85d6a18b8c0003100cbed72d07bd9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "966d73f335a6c0bf6703955a4f24704be2e007d1b6b8f97514e3d86c9259825c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f84f777d3126edaa13b50a915cad50d95778ba17802dd2b9394d4c2637af4df2"
+    },
+    {
+      "path": "sdk/ontology/actions/activateTheme.ts",
+      "sha256": "8265b04cc246684a4b4e6a9e7620a74df1d7dd6de52cb12e677d27069f473e2d"
+    },
+    {
+      "path": "sdk/ontology/actions/generatePrintExport.ts",
+      "sha256": "df1e49c5b36f7d49ff9d8d5a89453e6f3eab7a6860ce678706ccdb6a63679433"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSlideDeck.ts",
+      "sha256": "2fb14da02adc449cf116ecdb403215a599756b6849e9f5acee05c740cfeb83f9"
+    },
+    {
+      "path": "sdk/ontology/actions/registerPlugin.ts",
+      "sha256": "739a607e0333f9d9e5b5382258395022a9cecf9c54837361507810a06665f44f"
+    },
+    {
+      "path": "sdk/ontology/actions/startRemoteSession.ts",
+      "sha256": "408d0bed2e4568dde740cafc3c29a30732e3c8bcb2c279a55077f175dec9093d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "6742ef854b7385568b51687b357ce09fd535f80d4a22b1c839a2a50d078ea5a6"
+    },
+    {
+      "path": "sdk/ontology/objects/Plugin.ts",
+      "sha256": "ddd7da5c463bcecbd6a1fcfa65e19c2e6d17d15654a1af05600d5f1c2340ca51"
+    },
+    {
+      "path": "sdk/ontology/objects/PrintExport.ts",
+      "sha256": "6b9528f5c0ba95cd64b6f596767fb2b853a052291e43d8fed67fefd6571f846f"
+    },
+    {
+      "path": "sdk/ontology/objects/RemoteSession.ts",
+      "sha256": "0514feef52e61cfacbf169ecde87c6dbb6e4b0830671ebb7785e14973d84e88b"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "ae02b4f48c616bc46cbf4e2ed008c89d08e92a81c6c6a89166550426f177e40c"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "2b5d9371efab503d606dabcee85dc0faf8e062e1fdb07956405385bb05dc69ae"
+    },
+    {
+      "path": "sdk/ontology/objects/Slide.ts",
+      "sha256": "bcba5f56cc8000261bebc0091ceccda012e941c9fb0b0f03e2a4ee9bb2d375e6"
+    },
+    {
+      "path": "sdk/ontology/objects/SlideDeck.ts",
+      "sha256": "41f21c3b5486c63a80679a7cd9677ee732ce60de96aa87013662dd20aed64bad"
+    },
+    {
+      "path": "sdk/ontology/objects/Theme.ts",
+      "sha256": "b4163b63dfcf43a0d8f4a1af216718f14b34d9ee48c5e2e351496c07876aa154"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
