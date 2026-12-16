@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/leapshow
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.leapshowpresentation.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/leapshow")
+  (:iri-base "https://itonami.cloud/ns/leapshow-presentation#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :leapshow-presentation/SlideDeck
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/deckTitle :leapshow-presentation/slideCount :leapshow-presentation/isPublished :leapshow-presentation/lastModifiedAt])
+    (:invariant "A SlideDeck must contain at least one Slide and reference exactly one active Theme.")
+    (:meaning "Aggregate root governing slide composition and presentation lifecycle."))
+
+  (class :leapshow-presentation/Slide
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/slideIndex :leapshow-presentation/slideContent :leapshow-presentation/isFragmented])
+    (:invariant "At most one Theme may be active at any given time across all SlideDecks.")
+    (:meaning "Registry ensuring theme consistency and preventing duplicate active themes."))
+
+  (class :leapshow-presentation/Theme
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/themeName :leapshow-presentation/sourceFile :leapshow-presentation/isActive :leapshow-presentation/compiledAt])
+    (:invariant "A Plugin cannot be enabled if its entryPoint file does not exist in the repository.")
+    (:meaning "Manages plugin registration, enablement, and dependency resolution."))
+
+  (class :leapshow-presentation/Plugin
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/pluginName :leapshow-presentation/entryPoint :leapshow-presentation/isEnabled :leapshow-presentation/registeredAt])
+    (:invariant "A RemoteSession must have exactly one master device and zero or more slave devices.")
+    (:meaning "Coordinates multiplexed remote sessions ensuring master-slave synchronization."))
+
+  (class :leapshow-presentation/RemoteSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/sessionCode :leapshow-presentation/connectedDevices :leapshow-presentation/isMasterActive :leapshow-presentation/startedAt])
+    (:invariant "A PrintExport can only be generated from a SlideDeck with isPublished set to true.")
+    (:meaning "Orchestrates the print export process from slide content to final document."))
+
+  (class :leapshow-presentation/PrintExport
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :leapshow-presentation/entityId)
+    (:required [:leapshow-presentation/entityId :leapshow-presentation/exportFormat :leapshow-presentation/pageCount :leapshow-presentation/isArchived :leapshow-presentation/generatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A generated PDF or paper export of a slide deck for offline distribution."))
+
+  (relation :leapshow-presentation/containsSlide
+    (:from :leapshow-presentation/SlideDeck)
+    (:to :leapshow-presentation/Slide)
+    (:foreign-key :leapshow-presentation/entityId))
+
+  (relation :leapshow-presentation/appliesTheme
+    (:from :leapshow-presentation/SlideDeck)
+    (:to :leapshow-presentation/Theme)
+    (:foreign-key :leapshow-presentation/entityId))
+
+  (relation :leapshow-presentation/usesPlugin
+    (:from :leapshow-presentation/SlideDeck)
+    (:to :leapshow-presentation/Plugin)
+    (:foreign-key :leapshow-presentation/entityId))
+
+  (relation :leapshow-presentation/hostsSession
+    (:from :leapshow-presentation/SlideDeck)
+    (:to :leapshow-presentation/RemoteSession)
+    (:foreign-key :leapshow-presentation/entityId))
+
+  (relation :leapshow-presentation/producesExport
+    (:from :leapshow-presentation/SlideDeck)
+    (:to :leapshow-presentation/PrintExport)
+    (:foreign-key :leapshow-presentation/entityId))
+
+  (cross-relation :leapshow-presentation/leapshowPresentationToRepositoryAnchor
+    (:from :leapshow-presentation/SlideDeck)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :leapshow-presentation/repositoryAnchorId))
+
+  (cross-relation :leapshow-presentation/leapshowPresentationToCanonicalParent
+    (:from :leapshow-presentation/SlideDeck)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :leapshow-presentation/canonicalTargetId))
+
+  (action :leapshow-presentation/publish-slide-deck
+    (:target :leapshow-presentation/SlideDeck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a slide deck as published and makes it available for remote sessions and exports."))
+
+  (action :leapshow-presentation/activate-theme
+    (:target :leapshow-presentation/Theme)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets a theme as the active visual style for associated slide decks."))
+
+  (action :leapshow-presentation/register-plugin
+    (:target :leapshow-presentation/Plugin)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new plugin module and enables it for use in presentations."))
+
+  (action :leapshow-presentation/start-remote-session
+    (:target :leapshow-presentation/RemoteSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a new multiplexed remote control session for synchronized slide navigation."))
+
+  (action :leapshow-presentation/generate-print-export
+    (:target :leapshow-presentation/PrintExport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a PDF or paper export of the slide deck using the print-pdf plugin."))
+
+)
